@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Para Pio Pio ❤️🐥</title>
+
+<style>
+body{
+margin:0;
+padding:0;
+height:100vh;
+background:radial-gradient(circle at bottom,#0b0c2a,#050510);
+overflow:hidden;
+font-family:'Georgia', serif;
+color:white;
+text-align:center;
+}
+
+/* Estrellas profundas */
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+border-radius:50%;
+animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:0.2;}
+to{opacity:1;}
+}
+
+/* Carta (inicia cerrada) */
+#letter{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) scale(0);
+background:rgba(255,255,255,0.95);
+color:#333;
+padding:35px;
+border-radius:20px;
+width:80%;
+max-width:500px;
+text-align:center;
+box-shadow:0 0 30px pink;
+z-index:5;
+transition:0.7s;
+}
+
+/* Botón de abrir */
+#openBtn{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:#ff4d6d;
+padding:15px 30px;
+border-radius:30px;
+color:white;
+font-weight:bold;
+cursor:pointer;
+z-index:6;
+box-shadow:0 0 20px pink;
+}
+
+/* Contador */
+#counter{
+margin-top:15px;
+font-size:18px;
+}
+
+/* Frases flotando */
+.falling{
+position:absolute;
+font-size:16px;
+color:#ffb3c6;
+animation:fall linear infinite;
+opacity:0.8;
+}
+
+@keyframes fall{
+from{transform:translateY(-10vh);}
+to{transform:translateY(110vh);}
+}
+
+/* Mensaje final */
+#final{
+margin-top:20px;
+font-size:22px;
+color:#ff4d6d;
+text-shadow:0 0 15px pink;
+opacity:0;
+transition:1.5s;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Botón para abrir carta -->
+<div id="openBtn">Toca para abrir la carta ✉️</div>
+
+<!-- Carta -->
+<div id="letter">
+<h2>Para mi Pio Pio ❤️🐥</h2>
+<p>
+Eres muy bonito.<br>
+Me gusta tu risa.<br>
+Me gusta tu voz.<br>
+Me gusta cuando te emocionas.<br>
+Me gusta todo de ti.<br><br>
+
+Te amo en todos los idiomas:<br>
+🇪🇸 Te amo<br>
+🇺🇸 I love you<br>
+🇫🇷 Je t'aime<br>
+🇮🇹 Ti amo<br>
+🇩🇪 Ich liebe dich<br>
+🇧🇷 Eu te amo<br>
+🇯🇵 愛してる<br>
+🇰🇷 사랑해<br><br>
+
+Eres mi prioridad.<br>
+No eres una opción.<br>
+Siempre te elijo.<br>
+Pio Pio ❤️🐥
+</p>
+
+<div id="counter"></div>
+
+<div id="final">
+Gracias por existir.<br>
+Siempre te elijo, mi Pio Pio ❤️🐥
+</div>
+
+<!-- Música -->
+<a href="https://youtu.be/WBvMmwTLmD8?si=gXFuFPYfNUYf5u03" target="_blank" class="button">
+🎵 0
+</a>
+
+<a href="https://youtu.be/TX-1dI8t6WM?si=bd1iMt_VSt3kNZVm" target="_blank" class="button">
+🎵 1
+</a>
+</div>
+
+<script>
+
+/* Estrellas profundas */
+for(let i=0;i<180;i++){
+let star=document.createElement("div");
+star.className="star";
+star.style.top=Math.random()*100+"vh";
+star.style.left=Math.random()*100+"vw";
+star.style.animationDuration=(2+Math.random()*3)+"s";
+document.body.appendChild(star);
+}
+
+/* Frases flotando */
+const phrases=[
+"Te amo ❤️",
+"Pio Pio ❤️🐥",
+"Eres mi prioridad ✨",
+"Me gusta tu voz 💖",
+"Me gusta tu risa 💫",
+"I love you 💌",
+"Je t'aime 💕"
+];
+
+function createFalling(){
+let text=document.createElement("div");
+text.className="falling";
+text.innerHTML=phrases[Math.floor(Math.random()*phrases.length)];
+text.style.left=Math.random()*100+"vw";
+text.style.animationDuration=(6+Math.random()*5)+"s";
+document.body.appendChild(text);
+setTimeout(()=>{text.remove();},12000);
+}
+
+/* Contador desde 6 de enero de 2026 */
+const startDate = new Date("2026-01-06T00:00:00");
+
+function updateCounter(){
+const now = new Date();
+const diff = now - startDate;
+
+const days = Math.floor(diff / (1000*60*60*24));
+const hours = Math.floor(diff / (1000*60*60) % 24);
+const minutes = Math.floor(diff / (1000*60) % 60);
+const seconds = Math.floor(diff / 1000 % 60);
+
+document.getElementById("counter").innerHTML =
+`Desde el 6 de enero de 2026:<br>
+${days} días · ${hours} horas · ${minutes} minutos · ${seconds} segundos<br>
+iluminando este universo ✨`;
+}
+setInterval(updateCounter,1000);
+updateCounter();
+
+/* Abrir carta */
+document.getElementById("openBtn").addEventListener("click",function(){
+this.style.display="none";
+document.getElementById("letter").style.transform="translate(-50%,-50%) scale(1)";
+document.getElementById("final").style.opacity="1";
+setInterval(createFalling,800);
+
+/* Música (autoplay al interactuar) */
+let iframe=document.createElement("iframe");
+iframe.src="https://www.youtube.com/embed/a_wBQrUdcvk?autoplay=1&loop=1&playlist=a_wBQrUdcvk";
+iframe.width="0";
+iframe.height="0";
+iframe.allow="autoplay";
+document.body.appendChild(iframe);
+});
+
+</script>
+
+</body>
+</html>
